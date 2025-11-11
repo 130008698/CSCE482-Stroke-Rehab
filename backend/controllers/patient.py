@@ -12,7 +12,7 @@ patients = Blueprint('patients', __name__, url_prefix='/patients')
 
 # Get info for all patients
 @patients.route('/', methods=['GET'])
-@requires_auth(allowed_roles=['Physician'])
+@requires_auth(allowed_roles=['Physician', 'Admin'])
 def get_patients():
   patients = db.session.scalars(db.select(User).filter_by(is_patient=True))
   return jsonify([patient.dict() for patient in patients])

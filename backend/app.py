@@ -83,7 +83,7 @@ def private():
 @requires_auth(allowed_roles=['Patient', 'Physician'])
 def get_sas_token(container_name):
   sas_token = generate_container_sas(
-    account_name='capstorage2025',
+    account_name=os.environ.get('AZURE_STORAGE_ACCOUNT_NAME'),
     container_name=container_name,
     account_key=os.environ.get('AZURE_ACCESS_KEY'),
     permission=ContainerSasPermissions(read=True, write=True, delete=True),
@@ -98,7 +98,7 @@ def file_upload():
   data = request.get_json()
   filename = data.get('filename')
   device_id = data.get('device_id')
-  account_name = 'capstorage2025'
+  account_name = os.environ.get('AZURE_STORAGE_ACCOUNT_NAME')
   account_key = os.environ.get('AZURE_ACCESS_KEY')
   blob = BlobClient(account_url=f'https://{account_name}.blob.core.windows.net',
                     container_name='motion-files',

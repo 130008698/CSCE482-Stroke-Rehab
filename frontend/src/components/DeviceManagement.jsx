@@ -351,7 +351,7 @@ export function DeviceManagement({ canEnter = true }) {
                         {device.patient_assignment ? (
                           <div className="flex items-center">
                             <User className="h-4 w-4 mr-1 text-blue-600" />
-                            Patient #{device.patient_assignment.patient_id}
+                            {device.patient_assignment.first_name} {device.patient_assignment.last_name}
                           </div>
                         ) : (
                           <span className="text-gray-400">—</span>

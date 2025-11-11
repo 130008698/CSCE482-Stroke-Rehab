@@ -113,7 +113,7 @@ def delete_patient_document(id):
         return jsonify({'error': 'Patient document does not exist'}), 404
     
     # Delete blob as well
-    account_name = 'capstorage2025'
+    account_name = os.environ.get('AZURE_STORAGE_ACCOUNT_NAME')
     account_key = os.environ.get('AZURE_ACCESS_KEY')
     blob = BlobClient(account_url=f'https://{account_name}.blob.core.windows.net',
                         container_name='patient-records',

@@ -99,7 +99,7 @@ def delete_motion_file(id):
     return jsonify({'error': 'Motion_File does not exist'}), 422
   
   # Delete blob as well
-  account_name = 'capstorage2025'
+  account_name = os.environ.get('AZURE_STORAGE_ACCOUNT_NAME')
   account_key = os.environ.get('AZURE_ACCESS_KEY')
   blob = BlobClient(account_url=f'https://{account_name}.blob.core.windows.net',
                       container_name='motion-files',

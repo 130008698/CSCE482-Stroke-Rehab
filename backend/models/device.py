@@ -23,6 +23,13 @@ class Device(Base):
     # Add patient information if assigned
     if self.patient:
       device_dict['patient_id'] = self.patient.id
+      device_dict['patient_assignment'] = {
+        'patient_id': self.patient.id,
+        'first_name': self.patient.first_name,
+        'last_name': self.patient.last_name,
+        'email_address': self.patient.email_address
+      }
     else:
       device_dict['patient_id'] = None
+      device_dict['patient_assignment'] = None
     return device_dict

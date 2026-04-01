@@ -1,6 +1,22 @@
 # CSCE482-Stroke-Rehab
 
-This project consists of a Flask backend and a React frontend (built with Vite). The following instructions will help you install the necessary dependencies and run the app on Windows, macOS, or Linux.
+A cloud-based stroke rehabilitation web app for managing patient motion data, VR therapy sessions, and physician-patient communication.
+
+## Documentation
+
+For detailed documentation, see the [docs/](docs/) directory:
+
+| Document | Description |
+|----------|-------------|
+| [System Architecture](docs/architecture.md) | Tech stack, directory structure, database ER diagram |
+| [Setup Guide](docs/setup-guide.md) | Step-by-step environment setup |
+| [API Reference](docs/api-reference.md) | All REST endpoints and WebSocket events |
+| [Motion Data Pipeline](docs/motion-data-pipeline.md) | Motion capture data flow (.sto -> .gltf) |
+| [VR Session Feature](docs/vr-session-feature.md) | VR controller tracking (in development) |
+| [Authentication & Roles](docs/auth-and-roles.md) | Auth0 integration and user roles |
+| [Deployment](docs/deployment.md) | CI/CD and Azure deployment |
+| [Testing Guide](docs/testing-guide.md) | How to run and write tests |
+| [User Guide](docs/user-guide.md) | How to use the app (for researchers) |
 
 ---
 
@@ -8,6 +24,7 @@ This project consists of a Flask backend and a React frontend (built with Vite).
 
 - **Python 3.10 or higher**
 - **Node.js v22.13.1 and npm**
+- **PostgreSQL**
 
 ---
 
@@ -79,7 +96,7 @@ npm install
 python app.py
 ```
 
-The Flask server will start (by default on http://localhost:5000).
+The Flask server will start on http://localhost:8000.
 
 ### Start the Vite React Frontend
 

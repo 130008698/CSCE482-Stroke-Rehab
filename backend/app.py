@@ -12,6 +12,8 @@ from models.patient_physician import PatientPhysician
 from models.motion_file import Motion_File
 from models.medication import Medication
 from models.motion_reading import MotionReading
+from models.vr_session import VRSession
+from models.vr_frame import VRFrame
 import controllers.messaging
 import controllers.connection
 from auth import requires_auth, AuthError
@@ -62,6 +64,9 @@ app.register_blueprint(medications)
 
 from controllers.motion_readings import motion_readings
 app.register_blueprint(motion_readings)
+
+from controllers.vr_session import vr_sessions
+app.register_blueprint(vr_sessions)
 
 socket.init_app(app=app, cors_allowed_origins=frontend_url)
 

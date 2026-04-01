@@ -38,6 +38,8 @@ class User(Base):
 
   motion_files: Mapped[List['Motion_File']] = relationship(back_populates='patient', cascade='all, delete')
 
+  vr_sessions: Mapped[List['VRSession']] = relationship(back_populates='patient', cascade='all, delete')
+
   device: Mapped['Device'] = relationship(back_populates='patient')
 
   patient_documents: Mapped[List['PatientDocument']] = relationship(back_populates='patient')
